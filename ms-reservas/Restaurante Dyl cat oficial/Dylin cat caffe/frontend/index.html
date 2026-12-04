@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante XYZ | Cat Café</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/ventanas.css">
+</head>
+<body>
+    <svg class="simbolos" width="0" height="0" aria-hidden="true">
+        <symbol id="gato-cola" viewBox="0 0 200 200">
+            <path class="cola" d="M150 168C190 165 196 122 174 104"/>
+        </symbol>
+        <symbol id="gato-cuerpo" viewBox="0 0 200 200">
+            <ellipse class="pelaje" cx="100" cy="150" rx="52" ry="40"/>
+            <ellipse class="patas" cx="76" cy="186" rx="17" ry="9"/>
+            <ellipse class="patas" cx="124" cy="186" rx="17" ry="9"/>
+        </symbol>
+        <symbol id="gato-cabeza" viewBox="0 0 200 200">
+            <polygon class="pelaje" points="56,66 64,20 100,50"/>
+            <polygon class="pelaje" points="144,66 136,20 100,50"/>
+            <polygon class="oreja" points="66,56 70,36 88,50"/>
+            <polygon class="oreja" points="134,56 130,36 112,50"/>
+            <ellipse class="pelaje" cx="100" cy="86" rx="54" ry="45"/>
+            <ellipse class="ojo" cx="78" cy="84" rx="6" ry="8"/>
+            <ellipse class="ojo" cx="122" cy="84" rx="6" ry="8"/>
+            <circle class="brillo" cx="80" cy="81" r="2.2"/>
+            <circle class="brillo" cx="124" cy="81" r="2.2"/>
+            <ellipse class="mejilla" cx="64" cy="102" rx="9" ry="6"/>
+            <ellipse class="mejilla" cx="136" cy="102" rx="9" ry="6"/>
+            <polygon class="nariz" points="94,98 106,98 100,105"/>
+            <path class="boca" d="M100 105Q94 114 87 108M100 105Q106 114 113 108"/>
+            <path class="boca" d="M60 94L34 90M60 100L34 104M140 94L166 90M140 100L166 104"/>
+        </symbol>
+        <symbol id="huella" viewBox="0 0 32 32">
+            <ellipse cx="16" cy="21" rx="8" ry="6.5"/>
+            <circle cx="7" cy="13" r="3"/>
+            <circle cx="12" cy="8" r="3.2"/>
+            <circle cx="20" cy="8" r="3.2"/>
+            <circle cx="25" cy="13" r="3"/>
+        </symbol>
+    </svg>
+
+    <div class="fondo" aria-hidden="true">
+        <span class="corazon corazon-uno">♥</span>
+        <span class="corazon corazon-dos">♥</span>
+        <span class="corazon corazon-tres">♥</span>
+        <span class="corazon corazon-cuatro">♥</span>
+        <span class="corazon corazon-cinco">♥</span>
+        <span class="estrella estrella-uno">✦</span>
+        <span class="estrella estrella-dos">✦</span>
+        <span class="estrella estrella-tres">✦</span>
+        <span class="estrella estrella-cuatro">✦</span>
+        <span class="estrella estrella-cinco">✦</span>
+        <div class="huellas">
+            <svg viewBox="0 0 32 32"><use href="#huella"/></svg>
+            <svg viewBox="0 0 32 32"><use href="#huella"/></svg>
+            <svg viewBox="0 0 32 32"><use href="#huella"/></svg>
+            <svg viewBox="0 0 32 32"><use href="#huella"/></svg>
+            <svg viewBox="0 0 32 32"><use href="#huella"/></svg>
+        </div>
+    </div>
+
+    <header class="barra-superior cristal">
+        <div class="marca">
+            <div class="gato gato-blanco gato-logo" aria-hidden="true">
+                <svg viewBox="0 0 200 200">
+                    <use href="#gato-cola" class="gato-cola"/>
+                    <use href="#gato-cuerpo"/>
+                    <use href="#gato-cabeza" class="gato-cabeza"/>
+                </svg>
+            </div>
+            <div>
+                <strong>Restaurante XYZ</strong>
+                <small>Cat Café</small>
+            </div>
+        </div>
+        <div class="estado-sesion">
+            <span class="punto-sesion"></span>
+            <span id="textoSesion">Modo de demostración</span>
+        </div>
+    </header>
+
+    <main class="escenario">
+        <section class="bienvenida" id="bienvenida">
+            <div class="intro" id="intro">
+                <p class="etiqueta">Bienvenido al Cat Café</p>
+                <h1>Un café con gatitos<br><span>y una carta para ti</span></h1>
+                <p class="descripcion">Reserva tu mesa, elige tu postre favorito y deja que los gatitos te acompañen.</p>
+            </div>
+
+            <div class="libro-escena">
+                <div class="carta-contenedor libro" id="carta">
+                    <div class="gato gato-crema gato-portada" aria-hidden="true">
+                        <svg viewBox="0 0 200 200">
+                            <use href="#gato-cola" class="gato-cola"/>
+                            <use href="#gato-cuerpo"/>
+                            <use href="#gato-cabeza" class="gato-cabeza"/>
+                        </svg>
+                        <span class="corazon-gato corazon-gato-uno">♥</span>
+                        <span class="corazon-gato corazon-gato-dos">♥</span>
+                    </div>
+
+                    <div class="libro-base pagina-derecha">
+                        <nav class="nav-movil" aria-label="Secciones">
+                            <button class="opcion-menu activa" data-ventana="inicio">Inicio</button>
+                            <button class="opcion-menu" data-ventana="mesas">Mesas</button>
+                            <button class="opcion-menu" data-ventana="reservas">Reservas</button>
+                            <button class="opcion-menu" data-ventana="productos">Productos</button>
+                            <button class="opcion-menu" data-ventana="pedidos">Pedidos</button>
+                            <button class="opcion-menu" data-ventana="sesion">Sesión</button>
+                            <button class="boton-icono boton-cerrar-movil" data-cerrar title="Cerrar carta">×</button>
+                        </nav>
+
+                        <div class="contenido-carta" id="contenidoCarta">
+                            <section class="vista vista-inicio" data-vista="inicio">
+                                <div class="bienvenida-panel">
+                                    <div>
+                                        <p class="etiqueta">Hoy en el Cat Café</p>
+                                        <h2>Todo en su lugar,<br><span>todo con ronroneo.</span></h2>
+                                        <p>Elige una página de la carta para comenzar.</p>
+                                    </div>
+                                    <div class="gato gato-gris gato-panel" aria-hidden="true">
+                                        <svg viewBox="0 0 200 200">
+                                            <use href="#gato-cola" class="gato-cola"/>
+                                            <use href="#gato-cuerpo"/>
+                                            <use href="#gato-cabeza" class="gato-cabeza"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="resumenes">
+                                    <article class="resumen">
+                                        <span>🪑</span>
+                                        <h3>Mesas</h3>
+                                        <p>Consulta capacidad y estado.</p>
+                                        <button data-abrir="mesas">Explorar</button>
+                                    </article>
+                                    <article class="resumen">
+                                        <span>📅</span>
+                                        <h3>Reservas</h3>
+                                        <p>Organiza las visitas.</p>
+                                        <button data-abrir="reservas">Explorar</button>
+                                    </article>
+                                    <article class="resumen">
+                                        <span>☕</span>
+                                        <h3>Productos</h3>
+                                        <p>Administra la carta del café.</p>
+                                        <button data-abrir="productos">Explorar</button>
+                                    </article>
+                                    <article class="resumen">
+                                        <span>🧾</span>
+                                        <h3>Pedidos</h3>
+                                        <p>Registra y revisa órdenes.</p>
+                                        <button data-abrir="pedidos">Explorar</button>
+                                    </article>
+                                </div>
+                            </section>
+
+                            <section class="vista oculto" data-vista="mesas">
+                                <div class="titulo-vista">
+                                    <div>
+                                        <p class="etiqueta">Los rincones del café</p>
+                                        <h2>Mesas</h2>
+                                    </div>
+                                    <button class="boton-principal" id="botonNuevaMesa">+ Nueva mesa</button>
+                                </div>
+                                <form class="formulario formulario-compacto oculto" id="formMesa">
+                                    <input name="numero" placeholder="Número o nombre" required>
+                                    <input name="capacidad" type="number" min="1" placeholder="Capacidad" required>
+                                    <select name="estado">
+                                        <option value="disponible">Disponible</option>
+                                        <option value="reservada">Reservada</option>
+                                        <option value="ocupada">Ocupada</option>
+                                        <option value="fuera_servicio">Fuera de servicio</option>
+                                    </select>
+                                    <button class="boton-principal">Guardar mesa</button>
+                                </form>
+                                <div class="tabla-contenedor">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Mesa</th>
+                                                <th>Capacidad</th>
+                                                <th>Estado</th>
+                                                <th>Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tablaMesas">
+                                            <tr>
+                                                <td colspan="4">Conecta el servicio para consultar las mesas.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="vista oculto" data-vista="reservas">
+                                <div class="titulo-vista">
+                                    <div>
+                                        <p class="etiqueta">La agenda de visitas</p>
+                                        <h2>Reservas</h2>
+                                    </div>
+                                    <button class="boton-principal" id="botonNuevaReserva">+ Nueva reserva</button>
+                                </div>
+                                <form class="formulario oculto" id="formReserva">
+                                    <input name="nombre_cliente" placeholder="Nombre del cliente" required>
+                                    <input name="telefono_cliente" placeholder="Teléfono" required>
+                                    <input name="cantidad_personas" type="number" min="1" placeholder="Personas" required>
+                                    <input name="fecha" type="date" required>
+                                    <input name="hora" type="time" required>
+                                    <select name="mesa_id" id="mesaReserva" required>
+                                        <option value="">Seleccionar mesa</option>
+                                    </select>
+                                    <textarea name="observaciones" placeholder="Observaciones"></textarea>
+                                    <button class="boton-principal">Guardar reserva</button>
+                                </form>
+                                <div class="tabla-contenedor">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Cliente</th>
+                                                <th>Fecha</th>
+                                                <th>Hora</th>
+                                                <th>Mesa</th>
+                                                <th>Estado</th>
+                                                <th>Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tablaReservas">
+                                            <tr>
+                                                <td colspan="6">Conecta el servicio para consultar las reservas.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="vista oculto" data-vista="productos">
+                                <div class="titulo-vista">
+                                    <div>
+                                        <p class="etiqueta">Cafés y postres</p>
+                                        <h2>Productos</h2>
+                                    </div>
+                                    <button class="boton-principal" id="botonNuevoProducto">+ Nuevo producto</button>
+                                </div>
+                                <form class="formulario formulario-compacto oculto" id="formProducto">
+                                    <input name="id" type="hidden" value="">
+                                    <input name="nombre" placeholder="Nombre" required>
+                                    <input name="precio" type="number" min="1" step="0.01" placeholder="Precio" required>
+                                    <select name="categoria_id" id="categoriaProducto" required>
+                                        <option value="">Seleccionar categoría</option>
+                                    </select>
+                                    <input name="descripcion" placeholder="Descripción">
+                                    <label class="campo-check">
+                                        <input name="disponible" type="checkbox" checked> Disponible
+                                    </label>
+                                    <button class="boton-principal">Guardar producto</button>
+                                </form>
+                                <div class="productos-grid" id="listaProductos">
+                                    <div class="producto-tarjeta">
+                                        <span>🍰</span>
+                                        <h3>La carta espera</h3>
+                                        <p>Los productos aparecerán aquí al conectar la API.</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="vista oculto" data-vista="pedidos">
+                                <div class="titulo-vista">
+                                    <div>
+                                        <p class="etiqueta">Lo que piden las mesas</p>
+                                        <h2>Pedidos</h2>
+                                    </div>
+                                    <button class="boton-principal" id="botonNuevoPedido">+ Nuevo pedido</button>
+                                </div>
+                                <form class="formulario oculto" id="formPedido">
+                                    <select name="mesa_id" id="mesaPedido" required>
+                                        <option value="">Seleccionar mesa ocupada o reservada</option>
+                                    </select>
+                                    <div class="productos-pedido" id="productosPedido"></div>
+                                    <button type="button" class="boton-secundario" id="agregarProductoPedido">+ Agregar producto</button>
+                                    <button class="boton-principal">Registrar pedido</button>
+                                </form>
+                                <div class="tabla-contenedor">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Pedido</th>
+                                                <th>Mesa</th>
+                                                <th>Fecha</th>
+                                                <th>Total</th>
+                                                <th>Estado</th>
+                                                <th>Acción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tablaPedidos">
+                                            <tr>
+                                                <td colspan="6">Conecta el servicio para consultar los pedidos.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <section class="vista oculto" data-vista="sesion">
+                                <div class="titulo-vista">
+                                    <div>
+                                        <p class="etiqueta">La puerta del café</p>
+                                        <h2>Tu sesión</h2>
+                                    </div>
+                                </div>
+                                <form class="formulario login-form" id="formLogin">
+                                    <input name="usuario" placeholder="Usuario o correo" required>
+                                    <input name="contrasena" type="password" placeholder="Contraseña" required>
+                                    <button class="boton-principal">Iniciar sesión</button>
+                                    <p class="ayuda">Credenciales de ejemplo del documento: admin / admin123</p>
+                                </form>
+                                <button class="boton-secundario" id="botonLogout">Cerrar sesión</button>
+                            </section>
+                        </div>
+                    </div>
+
+                    <div class="tapa" id="portadaCarta">
+                        <div class="tapa-frente" role="button" tabindex="0" aria-label="Abrir la carta">
+                            <div class="brillo-carta"></div>
+                            <div class="ornamento">🐾</div>
+                            <p class="portada-superior">Restaurante</p>
+                            <h2>XYZ</h2>
+                            <div class="linea-portada"></div>
+                            <p class="portada-inferior">Cat Café</p>
+                            <p class="portada-inferior">Café · Postres · Gatitos</p>
+                            <button class="boton-abrir" id="botonAbrir" type="button">Abrir la carta <span>♥</span></button>
+                            <span class="texto-portada">Los gatitos te esperan adentro</span>
+                        </div>
+
+                        <div class="tapa-dorso pagina-izquierda">
+                            <div class="cabecera-carta">
+                                <div>
+                                    <span class="etiqueta">La carta del Cat Café</span>
+                                    <h1>¿Qué deseas gestionar?</h1>
+                                </div>
+                                <button class="boton-icono" id="botonCerrarCarta" title="Cerrar carta">×</button>
+                            </div>
+                            <nav class="navegacion-carta" aria-label="Índice de la carta">
+                                <button class="opcion-menu activa" data-ventana="inicio"><span class="icono">🏠</span><strong>Inicio</strong><i class="guias"></i><small>1</small></button>
+                                <button class="opcion-menu" data-ventana="mesas"><span class="icono">🪑</span><strong>Mesas</strong><i class="guias"></i><small>2</small></button>
+                                <button class="opcion-menu" data-ventana="reservas"><span class="icono">📅</span><strong>Reservas</strong><i class="guias"></i><small>3</small></button>
+                                <button class="opcion-menu" data-ventana="productos"><span class="icono">☕</span><strong>Productos</strong><i class="guias"></i><small>4</small></button>
+                                <button class="opcion-menu" data-ventana="pedidos"><span class="icono">🧾</span><strong>Pedidos</strong><i class="guias"></i><small>5</small></button>
+                                <button class="opcion-menu" data-ventana="sesion"><span class="icono">🐾</span><strong>Sesión</strong><i class="guias"></i><small>6</small></button>
+                            </nav>
+                            <footer class="pie-carta">
+                                <span>Restaurante XYZ · Sistema de gestión</span>
+                                <span>Una carta, muchos ronroneos ♥</span>
+                            </footer>
+                            <div class="gato gato-gris gato-dormilon" aria-hidden="true">
+                                <svg viewBox="0 0 200 200">
+                                    <use href="#gato-cola" class="gato-cola"/>
+                                    <use href="#gato-cuerpo"/>
+                                    <use href="#gato-cabeza" class="gato-cabeza"/>
+                                </svg>
+                                <span class="zzz">z z z</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="instruccion" id="instruccion">Toca la portada para abrir la carta</p>
+        </section>
+    </main>
+
+    <div class="notificacion" id="notificacion" role="status"></div>
+
+    <script src="js/configuracion.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/mesas.js"></script>
+    <script src="js/reservas.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/pedidos.js"></script>
+</body>
+</html>

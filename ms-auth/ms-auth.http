@@ -1,0 +1,31 @@
+@servidor = http://127.0.0.1:8081
+@token = PEGA_AQUI_EL_TOKEN_DEL_LOGIN
+
+### Estado del servicio
+GET {{servidor}}/
+
+### Iniciar sesión con usuario
+POST {{servidor}}/login
+Content-Type: application/json
+
+{
+    "usuario": "admin",
+    "contrasena": "admin123"
+}
+
+### Iniciar sesión con correo
+POST {{servidor}}/login
+Content-Type: application/json
+
+{
+    "usuario": "empleado@restaurante.com",
+    "contrasena": "empleado123"
+}
+
+### Validar sesión
+GET {{servidor}}/validar
+Authorization: Bearer {{token}}
+
+### Cerrar sesión
+POST {{servidor}}/logout
+Authorization: Bearer {{token}}

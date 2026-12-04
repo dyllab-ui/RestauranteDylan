@@ -1,0 +1,46 @@
+.vista {
+    transform-origin: left center;
+    animation: pasar-hoja 0.55s ease;
+}
+
+.vista .titulo-vista h2 {
+    margin: 0;
+    color: #3b4868;
+    font-size: clamp(25px, 3vw, 34px);
+}
+
+.vista .titulo-vista {
+    margin: 10px 0 18px;
+}
+
+@keyframes pasar-hoja {
+    from {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-16deg) translateX(14px);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0) translateX(0);
+    }
+}
+
+.fila-acciones {
+    display: flex;
+    gap: 6px;
+}
+
+.accion-tabla {
+    padding: 6px 10px;
+    border: 1px solid #ffffff;
+    border-radius: 9px;
+    color: #3b4868;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.estado-etiqueta {
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: #3b4868;
+    background: #faefda;
+    font-size: 11px;
+}
