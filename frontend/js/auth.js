@@ -1,30 +1,48 @@
+
 const formularioLogin = document.getElementById("formLogin");
 
 formularioLogin.addEventListener("submit", async function (evento) {
     evento.preventDefault();
+
     const datos = obtenerFormulario(formularioLogin);
     const tokenAnterior = localStorage.getItem("tokenRestaurante");
 
     if (tokenAnterior) {
-        await Promise.allSettled(Object.values(CONFIGURACION.servicios).map(function (servicio) {
-            return solicitar(servicio + "/logout", { method: "POST" });
-        }));
+        await Promise.allSettled(
+            Object.values(CONFIGURACION.servicios).map(function (servicio) {
+                return solicitar(servicio + "/logout", {
+                    method: "POST"
+                });
+            })
+        );
+
         localStorage.removeItem("tokenRestaurante");
     }
 
     try {
-        const resultado = await solicitar(CONFIGURACION.servicios.auth + "/login", {
-            method: "POST",
-            body: JSON.stringify(datos)
-        });
+        const resultado = await solicitar(
+            CONFIGURACION.servicios.auth + "/login",
+            {
+                method: "POST",
+                body: JSON.stringify(datos)
+            }
+        );
 
         localStorage.setItem("tokenRestaurante", resultado.token);
+
         document.getElementById("textoSesion").textContent = "Sesión iniciada";
-        mostrarNotificacion("Bienvenido, " + resultado.usuario.nombre);
+
+        mostrarNotificacion(
+            "Bienvenido, " + resultado.datos.usuario.nombre
+        );
+
     } catch (error) {
-        mostrarNotificacion(error.message + " Revisa que ms-auth esté iniciado.");
+        mostrarNotificacion(
+            error.message + " Revisa que ms-auth esté iniciado."
+        );
     }
 });
+
 
 document.getElementById("botonLogout").addEventListener("click", async function () {
     const token = localStorage.getItem("tokenRestaurante");
@@ -36,11 +54,17 @@ document.getElementById("botonLogout").addEventListener("click", async function 
     }
 
     const servicios = Object.values(CONFIGURACION.servicios);
-    const resultados = await Promise.allSettled(servicios.map(function (servicio) {
-        return solicitar(servicio + "/logout", { method: "POST" });
-    }));
+
+    const resultados = await Promise.allSettled(
+        servicios.map(function (servicio) {
+            return solicitar(servicio + "/logout", {
+                method: "POST"
+            });
+        })
+    );
 
     localStorage.removeItem("tokenRestaurante");
+
     document.getElementById("textoSesion").textContent = "Sesión cerrada";
 
     const serviciosCerrados = resultados.filter(function (resultado) {
@@ -50,6 +74,19 @@ document.getElementById("botonLogout").addEventListener("click", async function 
     if (serviciosCerrados === servicios.length) {
         mostrarNotificacion("Sesión cerrada en todos los servicios.");
     } else {
-        mostrarNotificacion("Sesión local cerrada. Algunos servicios no respondieron; el token vencerá en una hora.");
+        mostrarNotificacion(
+            "Sesión local cerrada. Algunos servicios no respondieron; el token vencerá en una hora."
+        );
     }
 });
+
+
+// Restaurar el estado visual de la sesión al cargar o actualizar la página
+const tokenGuardado = localStorage.getItem("tokenRestaurante");
+const textoSesion = document.getElementById("textoSesion");
+
+if (tokenGuardado) {
+    textoSesion.textContent = "Sesión iniciada";
+} else {
+    textoSesion.textContent = "Sesión cerrada";
+}
