@@ -45,6 +45,7 @@ function cargarDatosDeLaVista(nombreVista) {
         cargarReservas();
     }
     if (nombreVista === "productos") {
+        cargarCategoriasProducto();
         cargarProductos();
     }
     if (nombreVista === "pedidos") {
@@ -76,8 +77,23 @@ async function solicitar(url, opciones) {
         throw new Error("El servicio devolvió una respuesta que no es JSON.");
     }
 
+    const esInicioDeSesion = url.endsWith("/login");
+
+    if (respuesta.status === 401 && !esInicioDeSesion) {
+        localStorage.removeItem("tokenRestaurante");
+        document.getElementById("textoSesion").textContent = "Sesión cerrada";
+        throw new Error(
+            (resultado.mensaje || "Sesión no válida") +
+            ". Inicia sesión de nuevo en la sección Sesión."
+        );
+    }
+
     if (!respuesta.ok || resultado.exito === false) {
-        throw new Error(resultado.mensaje || "No se pudo completar la solicitud.");
+        const mensajeDelServicio = resultado.mensaje || resultado.message;
+        throw new Error(
+            mensajeDelServicio ||
+            "No se pudo completar la solicitud (código " + respuesta.status + ")."
+        );
     }
 
     return resultado;
@@ -106,6 +122,26 @@ function obtenerFormulario(formulario) {
     });
     return resultado;
 }
+function construirConsulta(filtros) {
+    const parametros = new URLSearchParams();
+
+    Object.keys(filtros).forEach(function (nombreFiltro) {
+        const valorFiltro = String(filtros[nombreFiltro]).trim();
+
+        if (valorFiltro !== "") {
+            parametros.append(nombreFiltro, valorFiltro);
+        }
+    });
+
+    const consulta = parametros.toString();
+
+    if (consulta === "") {
+        return "";
+    }
+
+    return "?" + consulta;
+}
+
 const frenteTapa = document.querySelector(".tapa-frente");
 frenteTapa.addEventListener("click", abrirCarta);
 frenteTapa.addEventListener("keydown", function (evento) {
