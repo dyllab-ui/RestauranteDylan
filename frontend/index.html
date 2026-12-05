@@ -176,6 +176,19 @@
                                     </select>
                                     <button class="boton-principal">Guardar mesa</button>
                                 </form>
+                                <form class="formulario formulario-compacto oculto" id="formEditarMesa">
+                                    <input name="id" type="hidden">
+                                    <input name="numero" placeholder="Mesa" readonly>
+                                    <input name="capacidad" type="number" min="1" placeholder="Capacidad" required>
+                                    <select name="estado">
+                                        <option value="disponible">Disponible</option>
+                                        <option value="reservada">Reservada</option>
+                                        <option value="ocupada">Ocupada</option>
+                                        <option value="fuera_servicio">Fuera de servicio</option>
+                                    </select>
+                                    <button class="boton-principal">Actualizar mesa</button>
+                                    <button type="button" class="boton-secundario" id="botonCancelarEdicionMesa">Cancelar</button>
+                                </form>
                                 <div class="tabla-contenedor">
                                     <table>
                                         <thead>
@@ -214,6 +227,33 @@
                                     </select>
                                     <textarea name="observaciones" placeholder="Observaciones"></textarea>
                                     <button class="boton-principal">Guardar reserva</button>
+                                </form>
+                                <form class="formulario oculto" id="formEditarReserva">
+                                    <input name="id" type="hidden">
+                                    <input name="nombre_cliente" placeholder="Nombre del cliente" required>
+                                    <input name="telefono_cliente" placeholder="Teléfono" required>
+                                    <input name="cantidad_personas" type="number" min="1" placeholder="Personas" required>
+                                    <input name="fecha" type="date" required>
+                                    <input name="hora" type="time" required>
+                                    <select name="mesa_id" id="mesaEditarReserva" required>
+                                        <option value="">Seleccionar mesa</option>
+                                    </select>
+                                    <textarea name="observaciones" placeholder="Observaciones"></textarea>
+                                    <button class="boton-principal">Actualizar reserva</button>
+                                    <button type="button" class="boton-secundario" id="botonCancelarEdicionReserva">Cancelar</button>
+                                </form>
+                                <form class="formulario formulario-compacto" id="formBuscarReservas">
+                                    <input name="fecha" type="date" aria-label="Buscar por fecha">
+                                    <input name="cliente" placeholder="Buscar por cliente">
+                                    <select name="estado" aria-label="Buscar por estado">
+                                        <option value="">Todos los estados</option>
+                                        <option value="pendiente">Pendiente</option>
+                                        <option value="confirmada">Confirmada</option>
+                                        <option value="cancelada">Cancelada</option>
+                                        <option value="finalizada">Finalizada</option>
+                                    </select>
+                                    <button class="boton-principal">Buscar</button>
+                                    <button type="button" class="boton-secundario" id="botonLimpiarBusquedaReservas">Limpiar</button>
                                 </form>
                                 <div class="tabla-contenedor">
                                     <table>
@@ -257,6 +297,18 @@
                                     </label>
                                     <button class="boton-principal">Guardar producto</button>
                                 </form>
+                                <form class="formulario formulario-compacto" id="formBuscarProductos">
+                                    <select name="categoria_id" id="categoriaBusquedaProducto" aria-label="Buscar por categoría">
+                                        <option value="">Todas las categorías</option>
+                                    </select>
+                                    <select name="disponible" aria-label="Buscar por disponibilidad">
+                                        <option value="">Toda disponibilidad</option>
+                                        <option value="true">Disponibles</option>
+                                        <option value="false">No disponibles</option>
+                                    </select>
+                                    <button class="boton-principal">Buscar</button>
+                                    <button type="button" class="boton-secundario" id="botonLimpiarBusquedaProductos">Limpiar</button>
+                                </form>
                                 <div class="productos-grid" id="listaProductos">
                                     <div class="producto-tarjeta">
                                         <span>🍰</span>
@@ -282,6 +334,19 @@
                                     <button type="button" class="boton-secundario" id="agregarProductoPedido">+ Agregar producto</button>
                                     <button class="boton-principal">Registrar pedido</button>
                                 </form>
+                                <form class="formulario formulario-compacto" id="formBuscarPedidos">
+                                    <select name="estado" aria-label="Buscar por estado">
+                                        <option value="">Todos los estados</option>
+                                        <option value="pendiente">Pendiente</option>
+                                        <option value="en_preparacion">En preparación</option>
+                                        <option value="entregado">Entregado</option>
+                                        <option value="pagado">Pagado</option>
+                                        <option value="cancelado">Cancelado</option>
+                                    </select>
+                                    <button class="boton-principal">Buscar</button>
+                                    <button type="button" class="boton-secundario" id="botonLimpiarBusquedaPedidos">Limpiar</button>
+                                </form>
+                                <div class="detalle-pedido oculto" id="detallePedido"></div>
                                 <div class="tabla-contenedor">
                                     <table>
                                         <thead>
@@ -289,6 +354,7 @@
                                                 <th>Pedido</th>
                                                 <th>Mesa</th>
                                                 <th>Fecha</th>
+                                                <th>Productos</th>
                                                 <th>Total</th>
                                                 <th>Estado</th>
                                                 <th>Acción</th>
@@ -296,7 +362,7 @@
                                         </thead>
                                         <tbody id="tablaPedidos">
                                             <tr>
-                                                <td colspan="6">Conecta el servicio para consultar los pedidos.</td>
+                                                <td colspan="7">Conecta el servicio para consultar los pedidos.</td>
                                             </tr>
                                         </tbody>
                                     </table>

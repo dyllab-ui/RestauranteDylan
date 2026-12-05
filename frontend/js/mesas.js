@@ -1,13 +1,30 @@
 const formularioMesa = document.getElementById("formMesa");
+const formularioEdicionMesa = document.getElementById("formEditarMesa");
 
 document.getElementById("botonNuevaMesa").addEventListener("click", function () {
+    formularioEdicionMesa.classList.add("oculto");
     formularioMesa.classList.toggle("oculto");
+});
+
+document.getElementById("botonCancelarEdicionMesa").addEventListener("click", function () {
+    formularioEdicionMesa.classList.add("oculto");
 });
 
 formularioMesa.addEventListener("submit", async function (evento) {
     evento.preventDefault();
     const datos = obtenerFormulario(formularioMesa);
+    datos.numero = datos.numero.trim();
     datos.capacidad = Number(datos.capacidad);
+
+    if (datos.numero === "") {
+        mostrarNotificacion("El número o nombre de la mesa es obligatorio.");
+        return;
+    }
+
+    if (!Number.isInteger(datos.capacidad) || datos.capacidad < 1) {
+        mostrarNotificacion("La capacidad debe ser un número entero mayor a cero.");
+        return;
+    }
 
     try {
         await solicitar(CONFIGURACION.servicios.reservas + "/mesas", {
@@ -16,6 +33,32 @@ formularioMesa.addEventListener("submit", async function (evento) {
         });
         mostrarNotificacion("Mesa registrada correctamente.");
         formularioMesa.reset();
+        await cargarMesas();
+    } catch (error) {
+        mostrarNotificacion(error.message);
+    }
+});
+
+formularioEdicionMesa.addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+    const datos = obtenerFormulario(formularioEdicionMesa);
+    const capacidad = Number(datos.capacidad);
+
+    if (!Number.isInteger(capacidad) || capacidad < 1) {
+        mostrarNotificacion("La capacidad debe ser un número entero mayor a cero.");
+        return;
+    }
+
+    try {
+        await solicitar(CONFIGURACION.servicios.reservas + "/mesas/" + datos.id, {
+            method: "PUT",
+            body: JSON.stringify({
+                capacidad: capacidad,
+                estado: datos.estado
+            })
+        });
+        mostrarNotificacion("Mesa actualizada.");
+        formularioEdicionMesa.classList.add("oculto");
         await cargarMesas();
     } catch (error) {
         mostrarNotificacion(error.message);
@@ -37,8 +80,8 @@ async function cargarMesas() {
             );
 
             const acciones = document.createElement("td");
-            acciones.appendChild(crearBotonTabla("Cambiar estado", "accion-tabla", function () {
-                actualizarMesa(mesa);
+            acciones.appendChild(crearBotonTabla("Editar", "accion-tabla", function () {
+                abrirEdicionMesa(mesa);
             }));
             fila.appendChild(acciones);
             tabla.appendChild(fila);
@@ -54,34 +97,12 @@ async function cargarMesas() {
     }
 }
 
-async function actualizarMesa(mesa) {
-    const estado = window.prompt(
-        "Estado: disponible, reservada, ocupada o fuera_servicio",
-        mesa.estado
-    );
-
-    if (estado === null) {
-        return;
-    }
-
-    const capacidadIngresada = window.prompt("Capacidad de la mesa:", mesa.capacidad);
-    if (capacidadIngresada === null) {
-        return;
-    }
-
-    const capacidad = Number(capacidadIngresada);
-
-    try {
-        await solicitar(CONFIGURACION.servicios.reservas + "/mesas/" + mesa.id, {
-            method: "PUT",
-            body: JSON.stringify({
-                capacidad: capacidad,
-                estado: estado
-            })
-        });
-        mostrarNotificacion("Mesa actualizada.");
-        await cargarMesas();
-    } catch (error) {
-        mostrarNotificacion(error.message);
-    }
+function abrirEdicionMesa(mesa) {
+    formularioMesa.classList.add("oculto");
+    formularioEdicionMesa.elements.id.value = mesa.id;
+    formularioEdicionMesa.elements.numero.value = mesa.numero;
+    formularioEdicionMesa.elements.capacidad.value = mesa.capacidad;
+    formularioEdicionMesa.elements.estado.value = mesa.estado;
+    formularioEdicionMesa.classList.remove("oculto");
+    formularioEdicionMesa.scrollIntoView({ behavior: "smooth", block: "center" });
 }

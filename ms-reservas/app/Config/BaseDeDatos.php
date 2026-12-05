@@ -6,6 +6,7 @@ namespace App\Config;
 
 use Dotenv\Dotenv;
 use Illuminate\Database\Capsule\Manager as Capsula;
+use Illuminate\Database\Schema\Blueprint;
 
 final class BaseDeDatos
 {
@@ -40,5 +41,24 @@ final class BaseDeDatos
 
         $capsula->setAsGlobal();
         $capsula->bootEloquent();
+
+        self::crearTablaDeTokensRevocados();
+    }
+
+    private static function crearTablaDeTokensRevocados(): void
+    {
+        $esquema = Capsula::schema();
+
+        if ($esquema->hasTable('tokens_revocados')) {
+            return;
+        }
+
+        $esquema->create('tokens_revocados', function (Blueprint $tabla): void {
+            $tabla->bigIncrements('id');
+            $tabla->char('token_hash', 64)->unique();
+            $tabla->dateTime('expira_en');
+            $tabla->timestamp('created_at')->nullable();
+            $tabla->index('expira_en', 'idx_tokens_revocados_expira');
+        });
     }
 }

@@ -1,5 +1,7 @@
 const formularioProducto = document.getElementById("formProducto");
+const formularioBusquedaProductos = document.getElementById("formBuscarProductos");
 const selectorCategoriaProducto = document.getElementById("categoriaProducto");
+const selectorCategoriaBusqueda = document.getElementById("categoriaBusquedaProducto");
 let productosCargados = [];
 
 formularioProducto.addEventListener("submit", async function (evento) {
@@ -7,9 +9,20 @@ formularioProducto.addEventListener("submit", async function (evento) {
     const datos = obtenerFormulario(formularioProducto);
     const identificador = datos.id;
     delete datos.id;
+    datos.nombre = datos.nombre.trim();
     datos.precio = Number(datos.precio);
     datos.categoria_id = Number(datos.categoria_id);
     datos.disponible = formularioProducto.elements.disponible.checked;
+
+    if (datos.nombre === "") {
+        mostrarNotificacion("El nombre del producto no puede estar vacío.");
+        return;
+    }
+
+    if (!Number.isFinite(datos.precio) || datos.precio <= 0) {
+        mostrarNotificacion("El precio debe ser mayor a cero.");
+        return;
+    }
 
     const esEdicion = identificador !== "";
     const url = CONFIGURACION.servicios.productos + "/productos" + (esEdicion ? "/" + identificador : "");
@@ -28,34 +41,65 @@ formularioProducto.addEventListener("submit", async function (evento) {
     }
 });
 
+formularioBusquedaProductos.addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+    await cargarProductos();
+});
+
+document.getElementById("botonLimpiarBusquedaProductos").addEventListener("click", async function () {
+    formularioBusquedaProductos.reset();
+    await cargarProductos();
+});
+
 document.getElementById("botonNuevoProducto").addEventListener("click", async function () {
     limpiarFormularioProducto();
     formularioProducto.classList.toggle("oculto");
     await cargarCategoriasProducto();
 });
 
+function llenarSelectorDeCategorias(selectorCategoria, textoInicial, categorias) {
+    const valorSeleccionado = selectorCategoria.value;
+    selectorCategoria.innerHTML = "";
+
+    const opcionInicial = document.createElement("option");
+    opcionInicial.value = "";
+    opcionInicial.textContent = textoInicial;
+    selectorCategoria.appendChild(opcionInicial);
+
+    categorias.forEach(function (categoria) {
+        const opcion = document.createElement("option");
+        opcion.value = categoria.id;
+        opcion.textContent = categoria.nombre;
+        selectorCategoria.appendChild(opcion);
+    });
+
+    selectorCategoria.value = valorSeleccionado;
+}
+
 async function cargarCategoriasProducto() {
     try {
         const resultado = await solicitar(CONFIGURACION.servicios.productos + "/categorias");
-        selectorCategoriaProducto.innerHTML = "<option value=''>Seleccionar categoría</option>";
-
-        resultado.datos.forEach(function (categoria) {
-            const opcion = document.createElement("option");
-            opcion.value = categoria.id;
-            opcion.textContent = categoria.nombre;
-            selectorCategoriaProducto.appendChild(opcion);
-        });
+        llenarSelectorDeCategorias(selectorCategoriaProducto, "Seleccionar categoría", resultado.datos);
+        llenarSelectorDeCategorias(selectorCategoriaBusqueda, "Todas las categorías", resultado.datos);
     } catch (error) {
-        mostrarNotificacion("No se pudieron cargar las categorías.");
+        mostrarNotificacion("No se pudieron cargar las categorías. " + error.message);
     }
 }
 
 async function cargarProductos() {
     try {
-        const resultado = await solicitar(CONFIGURACION.servicios.productos + "/productos");
+        const consulta = construirConsulta(obtenerFormulario(formularioBusquedaProductos));
+        const resultado = await solicitar(CONFIGURACION.servicios.productos + "/productos" + consulta);
         productosCargados = resultado.datos;
         const lista = document.getElementById("listaProductos");
         lista.innerHTML = "";
+
+        if (productosCargados.length === 0) {
+            const mensajeVacio = document.createElement("p");
+            mensajeVacio.textContent = "No se encontraron productos.";
+            lista.appendChild(mensajeVacio);
+            return;
+        }
 
         productosCargados.forEach(function (producto) {
             const tarjeta = document.createElement("article");

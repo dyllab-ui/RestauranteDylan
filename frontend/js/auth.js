@@ -80,13 +80,24 @@ document.getElementById("botonLogout").addEventListener("click", async function 
     }
 });
 
+async function restaurarEstadoDeSesion() {
+    const tokenGuardado = localStorage.getItem("tokenRestaurante");
+    const textoSesion = document.getElementById("textoSesion");
 
-// Restaurar el estado visual de la sesión al cargar o actualizar la página
-const tokenGuardado = localStorage.getItem("tokenRestaurante");
-const textoSesion = document.getElementById("textoSesion");
+    if (!tokenGuardado) {
+        textoSesion.textContent = "Sesión cerrada";
+        return;
+    }
 
-if (tokenGuardado) {
     textoSesion.textContent = "Sesión iniciada";
-} else {
-    textoSesion.textContent = "Sesión cerrada";
+
+    try {
+        await solicitar(CONFIGURACION.servicios.auth + "/validar");
+    } catch (error) {
+        if (!localStorage.getItem("tokenRestaurante")) {
+            textoSesion.textContent = "Sesión cerrada";
+        }
+    }
 }
+
+restaurarEstadoDeSesion();
